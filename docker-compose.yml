@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8777:8777"
+    volumes:
+      # Drop PDFs here — watched and auto-ingested
+      - ./papers:/papers
+      # ChromaDB vector store + SQLite database persistence
+      - ./backend/storage:/app/storage
+      # API keys
+      - ./backend/.env:/app/.env:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Browser calls localhost:8777 — works because backend port is exposed on host
+        VITE_API_URL: http://localhost:8777
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
