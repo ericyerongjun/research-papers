@@ -102,7 +102,7 @@ research-papers/
 │   ├── requirements.txt
 │   ├── .env              # DEEPSEEK_API_KEY
 │   └── storage/
-│       ├── pdfs/         # Downloaded PDFs
+│       ├── pdfs/         # Local downloaded PDFs (gitignored)
 │       └── chroma/       # ChromaDB vector store
 ├── frontend/
 │   └── src/
@@ -113,3 +113,5 @@ research-papers/
 ├── start.sh              # One-command startup
 └── docker-compose.yml
 ```
+
+Paper PDFs in `papers/` and `backend/storage/pdfs/` stay local and are not committed.
