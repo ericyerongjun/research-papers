@@ -15,3 +15,7 @@ __pycache__/
 
 # Environment
 .env
+
+# Local paper files stay out of Git
+papers/*.pdf
+backend/storage/pdfs/*.pdf
